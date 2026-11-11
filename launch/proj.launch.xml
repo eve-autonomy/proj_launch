@@ -48,7 +48,7 @@
     <push-ros-namespace namespace="sound_voice_alarm"/>
     <include file="$(find-pkg-share audio_driver)/launch/audio_driver.launch.xml" />
   </group>
-  <group>
+  <group if="$(env USE_DIO_DRIVER true)">
     <include file="$(find-pkg-share dio_ros_driver)/launch/dio_ros_driver.launch.xml" />
   </group>
 
