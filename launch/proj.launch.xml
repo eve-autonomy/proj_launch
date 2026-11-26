@@ -20,6 +20,12 @@
   <arg name="use_overridable_vehicle" default="false" />
 
   <arg
+    name="use_double_button"
+    default="$(env USE_DOUBLE_BUTTON 'false')"
+    description="false: engage button alone (conventional), true: engage button + delivery reservation button must be pressed together"
+  />
+
+  <arg
     name="ad_sound_language"
     default="$(env AD_SOUND_LANGUAGE 'default')"
     description="ja, (default is sample sound)"
@@ -99,7 +105,9 @@
     </include>
   </group>
   <group>
-    <include file="$(find-pkg-share engage_srv_converter)/launch/engage_srv_converter.launch.xml" />
+    <include file="$(find-pkg-share engage_srv_converter)/launch/engage_srv_converter.launch.xml">
+      <arg name="use_double_button" value="$(var use_double_button)"/>
+    </include>
   </group>
   <group>
     <include file="$(find-pkg-share autoware_state_machine)/launch/autoware_state_machine.launch.xml">
@@ -107,7 +115,9 @@
     </include>
   </group>
   <group>
-    <include file="$(find-pkg-share button_output_selector)/launch/button_output_selector.launch.xml" />
+    <include file="$(find-pkg-share button_output_selector)/launch/button_output_selector.launch.xml">
+      <arg name="use_double_button" value="$(var use_double_button)"/>
+    </include>
   </group>
   <group>
     <include file="$(find-pkg-share shutdown_manager)/launch/shutdown_manager.launch.xml" />
