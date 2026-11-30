@@ -136,4 +136,7 @@
   <group>
     <include file="$(find-pkg-share emergency_holding_cancellation)/launch/emergency_holding_cancellation.launch.xml" />
   </group>
+  <group>
+    <include file="$(find-pkg-share multifloor_transfer_manager)/launch/multifloor_transfer_manager.launch.xml" />
+  </group>
 </launch>
