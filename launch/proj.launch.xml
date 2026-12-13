@@ -21,8 +21,8 @@
 
   <arg
     name="use_double_button"
-    default="$(env USE_DOUBLE_BUTTON 'false')"
-    description="false: engage button alone (conventional), true: engage button + delivery reservation button must be pressed together"
+    default="$(env USE_DOUBLE_BUTTON 'true')"
+    description="true (default): engage button + delivery reservation button must be pressed together, false: engage button alone (conventional, only for unavoidable cases)"
   />
 
   <arg
